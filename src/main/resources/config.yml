@@ -1,0 +1,39 @@
+redis:
+  host: "127.0.0.1"
+  port: 6379
+  password: ""
+  ssl: false
+  database: 1
+  keyPrefix: "paytoggle:"
+  timeoutMs: 2000
+
+defaults:
+  enabled: true
+
+pay:
+  intercept: true
+
+  commands:
+    - "pay"
+  
+  minAmount: 0.01
+
+notify:
+  chat: true
+  actionbar: false
+  
+messages:
+  enabled: "&aPayments enabled."
+  disabled: "&cPayments disabled."
+  noPerm: "&cNo permission."
+  onlyPlayers: "&cPlayers only."
+  adminSet: "&eSet &f%player% &eto &f%state%&e."
+  unknownPlayer: "&cPlayer not found."
+
+  pay_usage: "&cUsage: /pay <player> <amount>"
+  pay_invalidAmount: "&cInvalid amount."
+  pay_playerNotFound: "&cPlayer not found."
+  pay_noMoney: "&cYou don't have enough money."
+  pay_blocked: "&cThat player has payments disabled."
+  pay_sender: "&aYou paid &f%target% &a$%amount%."
+  pay_receiver: "&aYou received &f$%amount% &afrom &f%sender%&a."
