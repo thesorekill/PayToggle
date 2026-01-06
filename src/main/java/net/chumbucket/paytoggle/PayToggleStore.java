@@ -1,3 +1,13 @@
+/*
+ * Copyright © 2025 Sorekill
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ */
+
 package net.chumbucket.paytoggle;
 
 import org.bukkit.configuration.file.FileConfiguration;
@@ -56,6 +66,22 @@ public final class PayToggleStore {
     public boolean toggle(UUID uuid) {
         boolean now = !isEnabled(uuid);
         setEnabled(uuid, now);
+        return now;
+    }
+
+    public boolean isPayAlertsEnabled(UUID uuid) {
+        String v = jedis.get(key(uuid) + ":alerts");
+        if (v == null) return true; // default ON
+        return v.equalsIgnoreCase("1") || v.equalsIgnoreCase("true");
+    }
+
+    public void setPayAlertsEnabled(UUID uuid, boolean enabled) {
+        jedis.set(key(uuid) + ":alerts", enabled ? "1" : "0");
+    }
+
+    public boolean togglePayAlerts(UUID uuid) {
+        boolean now = !isPayAlertsEnabled(uuid);
+        setPayAlertsEnabled(uuid, now);
         return now;
     }
 

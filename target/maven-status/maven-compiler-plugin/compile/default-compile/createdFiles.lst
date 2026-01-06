@@ -1,0 +1,17 @@
+net\chumbucket\paytoggle\PayTogglePlaceholders$BalanceSource.class
+net\chumbucket\paytoggle\EconomyHook.class
+net\chumbucket\paytoggle\Notify.class
+net\chumbucket\paytoggle\PayInterceptListener.class
+net\chumbucket\paytoggle\PayToggleStore.class
+net\chumbucket\paytoggle\PayAlertsCommand.class
+net\chumbucket\paytoggle\PayTogglePlaceholders.class
+net\chumbucket\paytoggle\PayNotifyBus.class
+net\chumbucket\paytoggle\PresenceStore.class
+net\chumbucket\paytoggle\PayNotifyBus$Packet.class
+net\chumbucket\paytoggle\PresenceHeartbeatTask.class
+net\chumbucket\paytoggle\PayTogglePlugin.class
+net\chumbucket\paytoggle\PayNotifyBus$1.class
+net\chumbucket\paytoggle\PayTogglePlaceholders$RedisEcoFacade.class
+net\chumbucket\paytoggle\PayToggleCommand.class
+net\chumbucket\paytoggle\PayCommand.class
+net\chumbucket\paytoggle\PresenceListener.class

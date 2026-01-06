@@ -3,7 +3,7 @@ redis:
   port: 6379
   password: ""
   ssl: false
-  database: 1
+  database: 0
   keyPrefix: "paytoggle:"
   timeoutMs: 2000
 
@@ -18,22 +18,64 @@ pay:
   
   minAmount: 0.01
 
+  send_sound: "BLOCK_NOTE_BLOCK_HAT"
+  receive_sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+  not_sent_sound: "ENTITY_VILLAGER_NO"
+  toggle_sound: ""
+
+presence:
+  keyPrefix: "presence:"
+  ttlSeconds: 90
+  heartbeatSeconds: 30
+
+economy:
+  format:
+    decimals: 2
+    grouping: true
+  short:
+    decimals: 1
+    thousand: "K"
+    million: "M"
+    billion: "B"
+    trillion: "T"
+    quadrillion: "Qa"
+    quintillion: "Qi"
+    sextillion: "Sx"
+    septillion: "Sp"
+    octillion: "Oc"
+    nonillion: "No"
+    decillion: "Dc"
+
 notify:
   chat: true
   actionbar: false
   
 messages:
-  enabled: "&aPayments enabled."
-  disabled: "&cPayments disabled."
-  noPerm: "&cNo permission."
-  onlyPlayers: "&cPlayers only."
-  adminSet: "&eSet &f%player% &eto &f%state%&e."
-  unknownPlayer: "&cPlayer not found."
+  # --- Toggle payments ---
+  enabled: "&aᴘᴀʏᴍᴇɴᴛꜱ ᴇɴᴀʙʟᴇᴅ"
+  disabled: "&cᴘᴀʏᴍᴇɴᴛꜱ ᴅɪꜱᴀʙʟᴇᴅ"
+  noPerm: "&cɴᴏ ᴘᴇʀᴍɪꜱꜱɪᴏɴ"
+  onlyPlayers: "&cᴘʟᴀʏᴇʀꜱ ᴏɴʟʏ"
+  unknownPlayer: "&cᴘʟᴀʏᴇʀ ɴᴏᴛ ꜰᴏᴜɴᴅ"
 
-  pay_usage: "&cUsage: /pay <player> <amount>"
-  pay_invalidAmount: "&cInvalid amount."
-  pay_playerNotFound: "&cPlayer not found."
-  pay_noMoney: "&cYou don't have enough money."
-  pay_blocked: "&cThat player has payments disabled."
-  pay_sender: "&aYou paid &f%target% &a$%amount%."
-  pay_receiver: "&aYou received &f$%amount% &afrom &f%sender%&a."
+  # Admin toggle feedback
+  adminSet: "&7ꜱᴇᴛ &f%player% &eᴛᴏ &f%state%&e."
+
+  # --- Pay command ---
+  pay_usage: "&cᴜꜱᴀɢᴇ: /ᴘᴀʏ <ᴘʟᴀʏᴇʀ> <ᴀᴍᴏᴜɴᴛ>"
+  pay_invalidAmount: "&cɪɴᴠᴀʟɪᴅ ᴀᴍᴏᴜɴᴛ"
+  pay_playerNotFound: "&cᴘʟᴀʏᴇʀ ɴᴏᴛ ꜰᴏᴜɴᴅ"
+  pay_noMoney: "&cʏᴏᴜ ᴅᴏɴ’ᴛ ʜᴀᴠᴇ ᴇɴᴏᴜɢʜ ᴍᴏɴᴇʏ"
+  pay_blocked: "&cᴛʜᴀᴛ ᴘʟᴀʏᴇʀ ʜᴀꜱ ᴘᴀʏᴍᴇɴᴛꜱ ᴅɪꜱᴀʙʟᴇᴅ"
+  pay_self: "&cʏᴏᴜ ᴄᴀɴɴᴏᴛ ᴘᴀʏ ʏᴏᴜʀꜱᴇʟꜰ"
+
+  # Success messages
+  pay_sender: "&7ʏᴏᴜ ᴘᴀɪᴅ &4&l%target% &a$%amount%."
+  pay_receiver: "&7ʏᴏᴜ ʀᴇᴄᴇɪᴠᴇᴅ &a$%amount% &7ꜰʀᴏᴍ &4&l%sender%."
+
+  # --- Pay alerts toggle ---
+  payalerts_enabled: "&aᴘᴀʏᴍᴇɴᴛ ᴀʟᴇʀᴛꜱ ᴇɴᴀʙʟᴇᴅ"
+  payalerts_disabled: "&cᴘᴀʏᴍᴇɴᴛ ᴀʟᴇʀᴛꜱ ᴅɪꜱᴀʙʟᴇᴅ"
+
+  # --- Reload ---
+  reload: "&aᴘᴀʏᴛᴏɢɢʟᴇ ᴄᴏɴꜰɪɢ ʀᴇʟᴏᴀᴅᴇᴅ"

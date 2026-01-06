@@ -7,9 +7,18 @@ softdepend: [RedisEconomy]
 commands:
   paytoggle:
     description: Toggle whether you accept payments
-    usage: /paytoggle [on|off|toggle] [player]
+    usage: /paytoggle [on|off|toggle|reload] [player]
+  pay:
+    description: Pay a player money
+    usage: /pay <player> <amount>
+  payalerts:
+    description: Toggle pay alerts
+    usage: /payalerts
+    
 permissions:
   paytoggle.use:
+    default: true
+  paytoggle.alerts:
     default: true
   paytoggle.admin:
     default: op

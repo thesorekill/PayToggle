@@ -1,3 +1,13 @@
+/*
+ * Copyright © 2025 Sorekill
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ */
+
 package net.chumbucket.paytoggle;
 
 import org.bukkit.Bukkit;
@@ -25,13 +35,45 @@ public final class PayToggleCommand implements CommandExecutor, TabCompleter {
         return plugin.getConfig().getString("messages." + key, "");
     }
 
+    private void send(CommandSender sender, String key) {
+        String m = cfgMsg(key);
+        if (m == null || m.isBlank()) return;
+        sender.sendMessage(color(m));
+    }
+
     private void send(Player player, String key) {
-        notify.send(player, cfgMsg(key));
+        notify.send(player, cfgMsg(key)); // Notify.send already ignores blank
     }
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
 
+        // ✅ Allow /paytoggle reload from console too
+        if (args.length == 1 && args[0].equalsIgnoreCase("reload")) {
+
+            // Players need admin permission; console is allowed
+            if (sender instanceof Player p) {
+                if (!p.hasPermission("paytoggle.admin")) {
+                    send(p, "noPerm");
+                    notify.play(p, "pay.not_sent_sound");
+                    return true;
+                }
+            }
+
+            plugin.reloadConfig();
+
+            // Send reload message from config (messages.reload)
+            if (sender instanceof Player p) {
+                send(p, "reload");
+                notify.play(p, "pay.toggle_sound");
+            } else {
+                send(sender, "reload");
+            }
+
+            return true;
+        }
+
+        // Everything else requires a player (toggling yourself / others)
         if (!(sender instanceof Player p)) {
             sender.sendMessage(color(cfgMsg("onlyPlayers")));
             return true;
@@ -39,19 +81,19 @@ public final class PayToggleCommand implements CommandExecutor, TabCompleter {
 
         if (!p.hasPermission("paytoggle.use")) {
             send(p, "noPerm");
+            notify.play(p, "pay.not_sent_sound");
             return true;
         }
 
-        // /paytoggle
         if (args.length == 0) {
             boolean enabled = store.toggle(p.getUniqueId());
             send(p, enabled ? "enabled" : "disabled");
+            notify.play(p, "pay.toggle_sound");
             return true;
         }
 
         String a0 = args[0].toLowerCase(Locale.ROOT);
 
-        // /paytoggle on|off|toggle (self)
         if (a0.equals("on") || a0.equals("off") || a0.equals("toggle")) {
             boolean enabled = switch (a0) {
                 case "on" -> store.setEnabled(p.getUniqueId(), true);
@@ -59,20 +101,23 @@ public final class PayToggleCommand implements CommandExecutor, TabCompleter {
                 default -> store.toggle(p.getUniqueId());
             };
             send(p, enabled ? "enabled" : "disabled");
+            notify.play(p, "pay.toggle_sound");
             return true;
         }
 
-        // /paytoggle <player> [on|off|toggle] (admin)
+        // Admin toggling others
         if (!p.hasPermission("paytoggle.admin")) {
             send(p, "noPerm");
+            notify.play(p, "pay.not_sent_sound");
             return true;
         }
 
         OfflinePlayer target = Bukkit.getOfflinePlayerIfCached(args[0]);
-        if (target == null) target = Bukkit.getOfflinePlayer(args[0]); // may be offline
+        if (target == null) target = Bukkit.getOfflinePlayer(args[0]);
 
         if (target == null || target.getUniqueId() == null) {
             send(p, "unknownPlayer");
+            notify.play(p, "pay.not_sent_sound");
             return true;
         }
 
@@ -83,14 +128,18 @@ public final class PayToggleCommand implements CommandExecutor, TabCompleter {
             default -> store.toggle(target.getUniqueId());
         };
 
-        String adminTemplate = cfgMsg("adminSet");
-        String stateWord = enabled ? "Enabled" : "Disabled";
-        String who = (target.getName() == null || target.getName().isBlank()) ? args[0] : target.getName();
+        String who = (target.getName() == null || target.getName().isBlank())
+                ? args[0]
+                : target.getName();
 
-        notify.send(p, adminTemplate
-                .replace("%player%", who)
-                .replace("%state%", stateWord));
+        String adminSet = cfgMsg("adminSet");
+        if (adminSet != null && !adminSet.isBlank()) {
+            notify.send(p, adminSet
+                    .replace("%player%", who)
+                    .replace("%state%", enabled ? "Enabled" : "Disabled"));
+        }
 
+        notify.play(p, "pay.toggle_sound");
         return true;
     }
 
@@ -101,7 +150,7 @@ public final class PayToggleCommand implements CommandExecutor, TabCompleter {
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (args.length == 1) {
-            List<String> base = Arrays.asList("on", "off", "toggle");
+            List<String> base = Arrays.asList("on", "off", "toggle", "reload");
             List<String> players = Bukkit.getOnlinePlayers().stream().map(Player::getName).toList();
             return concatAndFilter(base, players, args[0]);
         }
